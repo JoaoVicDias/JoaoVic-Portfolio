@@ -1,39 +1,182 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.png">
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Yusei+Magic&display=swap" rel="stylesheet">
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>João Victor Dias - Software Engineer</title>
+<meta name="claude:search" content="Personal portfolio of João Victor Dias, a software engineer working with Java, Spring Boot and AWS. A dark, terminal-styled single page with about, skills, work experience and contact.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/700.css">
+<style>
+:root{--bg:#1a1a1a;--black:#000;--accent:#cd4f40;--text:#fff;--soft:#ddd;--muted:#999;--line:color-mix(in srgb,#999 25%,transparent);--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background-color:var(--black);background-image:linear-gradient(color-mix(in srgb,var(--text) 3%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--text) 3%,transparent) 1px,transparent 1px),radial-gradient(ellipse 60% 700px at 0 0,color-mix(in srgb,var(--accent) 16%,transparent),transparent);background-size:64px 64px,64px 64px,100% 100%;color:var(--soft);font-family:Poppins,system-ui,sans-serif;line-height:1.65}
+a{color:inherit;text-underline-offset:4px}
+a:hover{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+section{padding:88px 0;border-top:1px solid var(--line);scroll-margin-top:60px}
+section.alt{background:var(--bg)}
+.label{font:700 0.9rem var(--mono);color:var(--accent);margin-bottom:14px}
+.label::before{content:"$ ";opacity:.7}
+.lead{max-width:760px;font-size:1.1rem}
+.muted{color:var(--muted)}
+.cursor{display:inline-block;width:.6em;height:1.1em;background:var(--accent);vertical-align:text-bottom;margin-left:6px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+h2{color:var(--text);font:700 clamp(1.8rem,4.5vw,2.8rem)/1.2 var(--mono);margin-bottom:32px}
+h3{color:var(--text);font-size:1.25rem}
+p+p{margin-top:14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.tags li{font:0.82rem var(--mono);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:99px;padding:5px 14px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cursor{animation:none}}
+</style>
+</head>
+<body>
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>João Victor Dev</title>
-  </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
+<style>
+.skip{position:absolute;left:-999px}
+.skip:focus{left:8px;top:8px;z-index:9;background:var(--black);padding:8px 12px}
+header{position:sticky;top:0;z-index:5;background:var(--black);border-bottom:1px solid var(--line);font:0.9rem var(--mono)}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:14px;padding-bottom:14px}
+header a{text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:20px}
+</style>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+<a href="#main" style="font-weight:700;color:var(--accent)">$ jvd<span class="cursor" aria-hidden="true"></span></a>
+<nav aria-label="Main"><a href="#about">about</a><a href="#skills">skills</a><a href="#experience">experience</a><a href="#contact">contact</a><a href="https://github.com/JoaoVicDias" target="_blank" rel="noopener" style="color:var(--accent)">github ↗</a></nav>
+</div></header>
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+<main id="main">
+<style>
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:56px;align-items:center;padding-top:88px;padding-bottom:96px}
+.hero>*{min-width:0}
+.hero h1{color:var(--text);font:700 clamp(2.5rem,6vw,4.4rem)/1.15 var(--mono);margin-bottom:20px}
+.hero .role{color:var(--accent);font:700 clamp(1.1rem,2.6vw,1.55rem) var(--mono);margin-bottom:22px}
+.hero .intro{max-width:600px;font-size:1.15rem}
+.buttons{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
+.btn{font:700 0.95rem var(--mono);border:1px solid var(--line);padding:15px 23px;border-radius:8px;text-decoration:none;color:var(--soft)}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.fill{background:var(--accent);border-color:var(--accent);color:var(--black)}
+.btn.fill:hover{color:var(--black);filter:brightness(1.1)}
+#note{font-size:.85rem;color:var(--muted);margin-top:12px}
+.term{background:var(--bg);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:12px;overflow:hidden;font:1rem/1.9 var(--mono);overflow-wrap:anywhere;box-shadow:0 24px 60px color-mix(in srgb,var(--black) 70%,transparent)}
+.term .bar{padding:14px 20px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.term .body{padding:26px 28px;color:var(--text)}
+.term b{color:var(--accent);font-weight:400;margin-right:10px}
+.term .out{color:var(--muted);margin-bottom:10px}
+.term .out a{color:var(--accent);text-decoration:none;margin-right:14px;display:inline-block}
+.term .out a:hover{text-decoration:underline}
+</style>
+<div class="wrap hero">
+<div>
+<p class="label">portfolio</p>
+<h1>João Victor<br>Dias</h1>
+<p class="role">Software Engineer</p>
+<p class="intro">I build high-performance applications with Java, Spring Boot and event-driven microservices on AWS, focused on scalability, high availability and resilience.</p>
+<div class="buttons"><a class="btn fill" href="#experience">view work</a><a class="btn" id="resume" href="resume.pdf" download="Joao-Victor-Dias-Resume.pdf">download CV ↗</a></div>
+<p id="note" hidden>The download works once the site is hosted with resume.pdf.</p>
+</div>
+<div class="term"><div class="bar">joao@portfolio: ~</div><div class="body">
+<div><b>$</b>whoami</div><div class="out">joão victor dias, software engineer</div>
+<div><b>$</b>cat stack.txt</div><div class="out">java · spring boot · kafka · aws · 6 yrs</div>
+<div><b>$</b>ls experience/</div><div class="out"><a href="#kwan">kwan/</a><a href="#picpay">picpay/</a><a href="#soma">grupo-soma/</a><a href="#rio">rioprevidencia/</a></div>
+</div></div>
+</div>
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
-  </body>
+<section id="about"><div class="wrap">
+<p class="label">about</p><h2>Built for scale and resilience.</h2>
+<p class="lead">I have been working for <strong>6 years</strong> as a software engineer, designing and developing high-performance applications with a focus on scalability, high availability, and resilience. I have extensive experience with Java, Spring Boot, and event-driven architectures, as well as working with messaging systems, containers, orchestration, and cloud and infrastructure components.</p>
+<p class="lead muted">I also have experience in full-stack development with React and Node.js, building modern and responsive interfaces.</p>
+</div></section>
+
+<style>
+#groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 32px}
+#groups h3{font:700 .9rem var(--mono);text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+</style>
+<section id="skills" class="alt"><div class="wrap">
+<p class="label">skills</p><h2>My toolbox.</h2>
+<div id="groups"></div>
+</div></section>
+
+<style>
+.timeline{border-left:1px solid var(--line);margin-top:48px;padding-left:36px}
+.job{position:relative;padding-bottom:52px;scroll-margin-top:80px}
+.job:last-child{padding-bottom:0}
+.job::before{content:"";position:absolute;left:-44px;top:6px;width:15px;height:15px;border-radius:50%;border:2px solid var(--accent);background:var(--black)}
+.job:first-child::before{background:var(--accent);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 20%,transparent)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px}
+.head h3{font:700 1.35rem var(--mono)}
+.role2{font:.95rem var(--mono)}
+.when{font:700 .9rem var(--mono);color:var(--accent)}
+.job ul:not(.tags){margin:16px 0 18px 18px}
+.job li{margin-bottom:6px}
+.job ul:not(.tags) li::marker{color:var(--accent)}
+</style>
+<section id="experience"><div class="wrap">
+<p class="label">experience</p><h2>Where I've worked.</h2>
+<p class="lead muted">From process automation to high-traffic microservices.</p>
+<div class="timeline">
+<article class="job" id="kwan"><div class="head"><div><h3>Kwan</h3><p class="role2">Software Engineer</p></div><p class="when">Jan 2026 - Present</p></div><ul>
+<li>Led the migration of more than 10 Spring Boot applications from Java 17 to Java 21, adopting Virtual Threads to enhance scalability and concurrency, increasing application throughput by approximately 16% while reducing thread management overhead.</li>
+<li>Involvement in recruitment: involved in the Java technical interview process, assisting in team expansion and talent acquisition.</li>
+<li>Responsible for migrating from a legacy monolithic architecture to a microservices architecture, improving scalability, system resilience, maintainability, and deployment speed.</li>
+<li>Conducted code reviews for junior developers, improving code quality, maintainability, and adherence to engineering best practices while supporting team development and knowledge sharing.</li></ul>
+<ul class="tags"><li>Java</li><li>Spring Boot</li><li>Virtual Threads</li><li>Microservices</li><li>Kafka</li><li>PostgreSQL</li><li>Redis</li></ul></article>
+<article class="job" id="picpay"><div class="head"><div><h3>PicPay</h3><p class="role2">Senior Backend Developer</p></div><p class="when">Aug 2022 - Dec 2025</p></div><ul>
+<li>Responsible for the development and maintenance of the portability product, which became one of the most profitable in the loan ecosystem.</li>
+<li>Responsible for reducing the mathematical calculation time for portability by more than 90%: from 16 seconds to 2 milliseconds.</li>
+<li>Responsible for fixing and implementing the resilience feature for asynchronous processes, ensuring the retention of 100% of customers who could continue in the journey.</li>
+<li>Responsible for designing and developing new microservices that handle regulatory processes, ensuring that operations continue running without interruption.</li>
+<li>Involved in the Java technical interview process, helping expand the team and recruit new talent.</li></ul>
+<ul class="tags"><li>Java</li><li>Microservices</li><li>Spring Boot</li><li>Kafka</li><li>Clean Architecture</li><li>Redis</li><li>MongoDB</li><li>S3</li><li>Lambda</li></ul></article>
+<article class="job" id="soma"><div class="head"><div><h3>Grupo SOMA</h3><p class="role2">Full Stack Intern Developer</p></div><p class="when">Mar 2021 - Aug 2022</p></div><ul>
+<li>Responsible for developing a wish list product for salespeople that increased sales by 20%.</li>
+<li>Responsible for developing a whole new layout in a legacy application.</li>
+<li>Responsible for making applications responsive to be used on mobile.</li></ul>
+<ul class="tags"><li>React.js</li><li>Node.js</li></ul></article>
+<article class="job" id="rio"><div class="head"><div><h3>Rioprevidência</h3><p class="role2">Intern Developer</p></div><p class="when">Mar 2020 - Mar 2021</p></div><ul>
+<li>Automated manual processes across departments and standardized legacy scripts.</li></ul>
+<ul class="tags"><li>Node.js</li><li>Puppeteer</li><li>Python</li><li>Selenium</li><li>Pandas</li></ul></article>
+</div></div></section>
+
+<style>
+#contact .inner,.center{max-width:950px}
+#contact .term .btn{display:inline-block}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+.foot nav a{text-decoration:none}
+</style>
+<section id="contact"><div class="wrap center">
+<p class="label">contact</p><h2>Let's connect.</h2>
+<p class="lead muted" style="margin-bottom:40px">Email is the easiest way to reach me.</p>
+<div class="term"><div class="bar">joao@portfolio: ~</div><div class="body">
+<div><b>$</b>mail joovictordias@hotmail.com</div>
+<div class="buttons" style="margin-top:18px"><a class="btn fill" href="mailto:joovictordias@hotmail.com">email me</a><a class="btn" href="https://github.com/JoaoVicDias" target="_blank" rel="noopener">GitHub ↗</a><a class="btn" href="https://www.linkedin.com/in/joaovicd" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="resume.pdf" download="Joao-Victor-Dias-Resume.pdf" data-cv>resume.pdf ↗</a></div>
+</div></div>
+</div></section>
+</main>
+
+<footer style="border-top:1px solid var(--line);background:var(--bg);padding:48px 0;font:.85rem var(--mono)"><div class="wrap">
+<div class="foot"><div><strong style="color:var(--text)">João Victor Dias</strong><p class="muted">Software Engineer · Portugal</p></div>
+<nav aria-label="Footer"><a href="mailto:joovictordias@hotmail.com">email</a><a href="https://github.com/JoaoVicDias" target="_blank" rel="noopener">github</a><a href="https://www.linkedin.com/in/joaovicd" target="_blank" rel="noopener">linkedin</a></nav></div>
+<p class="muted" style="border-top:1px solid var(--line);margin-top:28px;padding-top:24px">© 2026 João Victor Dias</p>
+</div></footer>
+
+<script>
+for(const [t,l] of [
+ ["languages","Java,JavaScript"],
+ ["backend & frameworks","Spring Boot,JPA,JUnit,Node.js,REST,Microservices"],
+ ["architecture","DDD,Clean Architecture,SOLID,Design Patterns"],
+ ["data & messaging","PostgreSQL,MySQL,MongoDB,Redis,Kafka"],
+ ["cloud & infra","Docker,Kubernetes,S3,Lambda,CloudWatch"],
+ ["also","React.js,GitHub,Copilot,OpenCode,Google Analytics"]]){
+  const r=document.createElement("div");r.className="group";
+  r.innerHTML="<h3>"+t.replace("&","&amp;")+"</h3><ul class='tags'>"+l.split(",").map(s=>"<li>"+s+"</li>").join("")+"</ul>";groups.append(r);
+}
+if(/claude/.test(location.hostname))for(const a of [resume,document.querySelector("[data-cv]")])a.addEventListener("click",e=>{e.preventDefault();note.hidden=false;note.scrollIntoView({block:"center"})});
+</script>
+</body>
 </html>
